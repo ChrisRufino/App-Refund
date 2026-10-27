@@ -3,12 +3,12 @@ import { ErrorRequestHandler } from "express";
 
 import { ZodError } from "zod";
 
-export const errorhandling: ErrorRequestHandler = ({
+export const errorhandling: ErrorRequestHandler = (
   error,
   request,
   response,
-  next,
-}) => {
+  next
+) => {
   if (error instanceof AppError) {
     response.status(error.statusCode).json({ message: error.message });
     return;
