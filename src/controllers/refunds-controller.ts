@@ -1,8 +1,43 @@
+import { prisma } from "@/database/prisma";
+import { AppError } from "@/utils/AppError";
 import { Request, Response } from "express";
+import { z } from "zod";
 
+const CategoriesEnum = z.enum([
+  "food",
+  "others",
+  "services",
+  "transport",
+  "accommodation",
+]);
 class RefundsController {
   async create(request: Request, response: Response) {
-    response.json({ message: "OK" });
+    const bodySchema = z.object({
+      name: z.string().trim().min(1, {
+        message: "informe o nome da solicitaçao",
+      }),
+      category: CategoriesEnum,
+      amount: z.number().positive({ message: "o valor precisa ser poositivo" }),
+      filename: z.string().min(20),
+    });
+
+    const { name, category, amount, filename } = bodySchema.parse(request.body);
+
+    if (!request.user?.id) {
+      throw new AppError("Unauthorized", 401);
+    }
+
+    const refund = await prisma.refunds.create({
+      data: {
+        name,
+        category,
+        amount,
+        filename,
+        userId: request.user.id,
+      },
+    });
+
+    response.status(201).json(refund);
   }
 }
 
