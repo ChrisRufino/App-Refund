@@ -21,7 +21,7 @@ const MULTER = {
   }),
 };
 
-export {
+export default {
   ACCEPTED_IMAGE_TYPES,
   MAX_FILE_SIZE,
   MULTER,
