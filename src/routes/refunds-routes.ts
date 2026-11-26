@@ -12,4 +12,15 @@ refundsRoutes.post(
   refundsController.create,
 );
 
+refundsRoutes.get(
+  "/",
+  verifyUserAuthorization(["manage"]),
+  refundsController.index,
+);
+
+refundsRoutes.get(
+  "/:id",
+  verifyUserAuthorization(["employee", "manage"]),
+  refundsController.show,
+);
 export { refundsRoutes };
