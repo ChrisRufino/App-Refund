@@ -1,6 +1,6 @@
 # 💸 App Refund
 
-API REST para gerenciamento de solicitações de reembolso de despesas, desenvolvida durante a formação Full-Stack da Rocketseat.
+API REST para gerenciamento de solicitações de reembolso de despesas.
 
 O projeto permite que colaboradores cadastrem solicitações de reembolso e enviem comprovantes, enquanto gestores podem consultar as solicitações cadastradas.
 
@@ -89,15 +89,15 @@ npx prisma studio
 
 ## 📌 Rotas da API
 
-| Método | Rota | Descrição | Acesso |
-| --- | --- | --- | --- |
-| `POST` | `/users` | Cadastrar usuário | Público |
-| `POST` | `/sessions` | Realizar login | Público |
-| `POST` | `/uploads` | Enviar comprovante | Colaborador |
-| `POST` | `/refunds` | Criar solicitação de reembolso | Colaborador |
-| `GET` | `/refunds` | Listar solicitações | Gestor |
-| `GET` | `/refunds/:id` | Consultar solicitação por ID | Colaborador e gestor |
-| `GET` | `/uploads/:filename` | Acessar arquivo armazenado | Público |
+| Método | Rota                 | Descrição                      | Acesso               |
+| ------ | -------------------- | ------------------------------ | -------------------- |
+| `POST` | `/users`             | Cadastrar usuário              | Público              |
+| `POST` | `/sessions`          | Realizar login                 | Público              |
+| `POST` | `/uploads`           | Enviar comprovante             | Colaborador          |
+| `POST` | `/refunds`           | Criar solicitação de reembolso | Colaborador          |
+| `GET`  | `/refunds`           | Listar solicitações            | Gestor               |
+| `GET`  | `/refunds/:id`       | Consultar solicitação por ID   | Colaborador e gestor |
+| `GET`  | `/uploads/:filename` | Acessar arquivo armazenado     | Público              |
 
 Nas rotas protegidas, envie o token JWT no cabeçalho da requisição:
 
@@ -143,7 +143,7 @@ Envie a imagem utilizando `multipart/form-data`, no campo `file`. O nome do arqu
 {
   "name": "Almoço durante viagem de trabalho",
   "category": "food",
-  "amount": 75.50,
+  "amount": 75.5,
   "filename": "a1b2c3d4e5-comprovante.png"
 }
 ```
@@ -152,13 +152,13 @@ Substitua o `filename` pelo nome recebido no upload. A validação atual exige p
 
 Categorias disponíveis:
 
-| Categoria | Descrição |
-| --- | --- |
-| `food` | Alimentação |
-| `transport` | Transporte |
-| `accommodation` | Hospedagem |
-| `services` | Serviços |
-| `others` | Outros |
+| Categoria       | Descrição   |
+| --------------- | ----------- |
+| `food`          | Alimentação |
+| `transport`     | Transporte  |
+| `accommodation` | Hospedagem  |
+| `services`      | Serviços    |
+| `others`        | Outros      |
 
 ### Listagem com paginação e filtro
 
