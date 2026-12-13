@@ -179,7 +179,7 @@ Durante o desenvolvimento deste projeto, foram praticados conceitos de:
 
 ## 🎓 Sobre o projeto
 
-Projeto desenvolvido para fins educacionais durante a formação Full-Stack da [Rocketseat](https://www.rocketseat.com.br/), com foco no aprendizado de desenvolvimento back-end.
+Projeto desenvolvido para fins educacionais durante a formação Full-Stack, com foco no aprendizado de desenvolvimento back-end.
 
 ## 👨‍💻 Autor
 
